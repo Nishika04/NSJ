@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Load a decorative script font for the 'Niti' part of the logo. If you prefer a local font, replace this import
+  with a @font-face pointing to files in public/fonts. */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 229 19% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 229 19% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 229 19% 20%;
+    --primary: 351 100% 18%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 10% 96%;
+    --secondary-foreground: 229 19% 20%;
+    --muted: 210 8% 94%;
+    --muted-foreground: 229 10% 40%;
+    --accent: 210 10% 96%;
+    --accent-foreground: 229 19% 20%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 18% 88%;
+    --input: 210 18% 88%;
+    --ring: 351 100% 18%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 230 19% 12%;
+    --foreground: 0 0% 98%;
+    --card: 230 19% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 230 19% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 351 100% 65%;
+    --primary-foreground: 351 100% 12%;
+    --secondary: 230 18% 22%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 230 18% 22%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 230 18% 22%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 18% 25%;
+    --input: 230 18% 25%;
+    --ring: 351 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Receipt header / print specific styles to match provided image */
+@layer components {
+  .receipt-header {
+    display: flex;
+    align-items: flex-start; /* top align right block */
+    justify-content: space-between;
+    height: 120px; /* fixed header height for print stability */
+    padding: 18px 36px;
+    box-sizing: border-box;
+    width: 100%;
+    background: white;
+  }
+
+  .receipt-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .receipt-logo {
+    height: 92px; /* larger logo height to match reference */
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .receipt-tagline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-left: 12px;
+  }
+
+  .tagline-text {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #5a2d2d;
+    font-weight: 300;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .tagline-rule {
+    height: 1px;
+    width: 140px;
+    background: #e6d9d9;
+    margin-top: 2px;
+  }
+
+  .receipt-right {
+    text-align: right;
+    color: #5a2d2d;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.15;
+    width: 320px; /* keep the right block narrow and top-right aligned */
+  }
+
+  .company-name {
+    font-weight: 800;
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+
+  .company-lines {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .company-contact { color: #5a2d2d; margin-left: 6px; }
+
+  .icon-phone, .icon-mail {
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    margin-right: 6px;
+    display: inline-block;
+  }
+
+  /* Typographic fallback styles when image is not available */
+  .logo-text-block { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .logo-text {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    color: #5a2d2d;
+    font-size: 72px; /* larger to match reference */
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    line-height: 0.9;
+    margin-top: 4px;
+  }
+  .logo-script {
+    font-family: 'Great Vibes', 'Palatino Linotype', Georgia, serif;
+    font-size: 76px;
+    line-height: 0.9;
+    margin-right: 6px;
+    display: inline-block;
+    vertical-align: top;
+    color: #3e1f1f;
+  }
+  .logo-sans {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    font-weight: 400;
+    font-size: 58px;
+    vertical-align: top;
+    color: #5a2d2d;
+    margin-left: 2px;
+  }
+  .logo-sub {
+    font-size: 12px;
+    color: #5a2d2d;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  /* shorten the horizontal rule to align like the reference */
+  .tagline-rule {
+    height: 1px;
+    width: 160px;
+    background: #e6d9d9;
+    margin-top: 6px;
+  }
+
+  .gst-block { margin-top: 6px; font-size: 11px; }
+
+  /* Print rules: ensure header fixed size and margins for PDF/print */
+  @media print {
+    body {
+      margin: 0;
+      -webkit-print-color-adjust: exact;
+    }
+    .receipt-header {
+      height: 112px;
+      padding: 10px 28px;
+      page-break-after: avoid;
+    }
+    .receipt-logo { height: 72px; }
+    /* Hide interactive controls on print */
+    button, .no-print { display: none !important; }
+    /* Prevent scaling */
+    * { transform: none !important; }
+  }
+}
